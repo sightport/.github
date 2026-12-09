@@ -7,23 +7,20 @@
 
 Sightport shows which instruction files Claude Code, Codex, Copilot and Gemini CLI load, and checks that against real Claude Code and Copilot CLI runs. Files that are shadowed, skipped, truncated or untrusted stop failing silently.
 
-It's built for teams that run more than one agent, or one agent that spawns others.
+```sh
+npx @sightport/cli lint                          # free, no signup, runs locally (Node 20+)
+npx @sightport/cli verify --agent claude --run   # check against a real Claude Code run, no login or tokens
+```
 
-- **In the terminal.** Lint every instruction file for Claude Code, Codex, Copilot, Gemini CLI and Cursor, then verify against real Claude Code and Copilot CLI runs. Codex and Gemini CLI verify are next.
+- **In the terminal.** Lint every instruction file for Claude Code, Codex, Copilot, Gemini CLI and Cursor, plus Claude settings, hooks and `.mcp.json`. Verify against real Claude Code and Copilot CLI runs; Codex and Gemini CLI verify are next.
+- **In CI.** [`sightport/sightport-action@v1`](https://github.com/sightport/sightport-action) puts findings on the pull request diff, with optional SARIF for code scanning. A `.sightport.json` sets your agents and rule levels.
 - **On your desktop.** Browse a repo's load order and see why each file loads, is skipped or is cut short. macOS for now.
-- **On every pull request** *(planned)*. A GitHub Action that comments with how a change alters each agent's effective context, before it merges.
-- **Chain view** *(planned)*. Follow context through a multi-agent run, from the orchestrator to every sub-agent.
-
-```
-$ sightport verify --agent claude
-✓ Claude Code 2.1.339  7 files match the prediction
-$ sightport lint
-! copilot  AGENTS.md is sent twice (CLAUDE.md imports it)
-! codex    AGENTS.md passes the 32 KiB budget (lines 412–480 dropped)
-```
+- **Next.** A PR comment with how a change alters each agent's effective context, and a chain view that follows context through multi-agent runs.
 
 Sightport proves a rule reached the model. It can't make a model obey it, and it doesn't write or sync your rules for you.
 
-### Status
+### Links
 
-Sightport is in private beta and isn't publicly available yet. If your team uses two or more coding agents, [join the beta group at sightport.dev](https://sightport.dev/#beta). Our [guides](https://sightport.dev/blog) cover why agents skip CLAUDE.md, AGENTS.md and Copilot instructions, tested against named versions.
+- [sightport.dev](https://sightport.dev): try it, roadmap, and the team beta for teams running two or more agents
+- [@sightport/cli on npm](https://www.npmjs.com/package/@sightport/cli) (free to use, not open source)
+- [Guides](https://sightport.dev/blog): why agents skip CLAUDE.md, AGENTS.md and Copilot instructions, tested against named versions
