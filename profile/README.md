@@ -3,6 +3,7 @@
   <img src="sightport-logo-light.svg" alt="Sightport" height="40">
 </picture>
 
+
 **See what every coding agent was actually told.**
 
 Sightport shows which instruction files Claude Code, Codex, Copilot and Gemini CLI load, and checks that against real Claude Code and Copilot CLI runs. Files that are shadowed, skipped, truncated or untrusted stop failing silently.
