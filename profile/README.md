@@ -6,7 +6,7 @@
 
 **See what every coding agent was actually told.**
 
-Sightport shows which instruction files Claude Code, Codex, Copilot and Gemini CLI load, and checks that against real Claude Code, Codex and Copilot CLI runs. Files that are shadowed, skipped, truncated or untrusted stop failing silently.
+Sightport shows which instruction files Claude Code, Codex, Copilot and Gemini CLI load, and checks that against real Claude Code, Codex, Copilot and Gemini CLI runs. Files that are shadowed, skipped, truncated or untrusted stop failing silently.
 
 ```sh
 npx @sightport/cli lint                          # free, no signup, runs locally (Node.js 22+)
